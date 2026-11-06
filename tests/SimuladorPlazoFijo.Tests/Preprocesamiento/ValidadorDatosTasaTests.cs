@@ -2,7 +2,7 @@
 
 namespace SimuladorPlazoFijo.Tests.Preprocesamiento;
 
-public class ValidatorDatosTasaTests
+public class ValidadorDatosTasaTests
 {
     [Theory]
     [InlineData("120", 120)]
