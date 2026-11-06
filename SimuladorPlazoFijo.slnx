@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SimuladorPlazoFijo.Consola/SimuladorPlazoFijo.Consola.csproj" />
+    <Project Path="src/SimuladorPlazoFijo.Core/SimuladorPlazoFijo.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SimuladorPlazoFijo.Tests/SimuladorPlazoFijo.Tests.csproj" />
+  </Folder>
+</Solution>
