@@ -1,0 +1,11 @@
+   # Configuración de estilo y análisis de código del repositorio.
+   root = true
+
+   [*.cs]
+   indent_style = space
+   indent_size = 4
+
+   # En los tests, los datos de prueba se crean una sola vez por ejecución:
+   # la optimización de CA1861 no aporta nada y empeora la legibilidad.
+   [tests/**.cs]
+   dotnet_diagnostic.CA1861.severity = none
