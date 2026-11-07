@@ -45,7 +45,7 @@ public static class AnalizadorBancos
     {
         ArgumentNullException.ThrowIfNull(bancos);
 
-        return bancos.Select(banco => Analizar(banco, capital)).ToList();
+        return [.. bancos.Select(banco => Analizar(banco, capital))];
         
     }
 }
