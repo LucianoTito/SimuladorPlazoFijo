@@ -17,11 +17,11 @@ public static class AnalizadorBancos
     /// <returns>El resultado del análisis del banco.</returns>
     /// <exception cref="ArgumentNullException">Si <paramref name="banco"/> es null.</exception>
 
-    public static ResultadoBanco Analizar (DatosBanco banco, decimal capital)
+    public static ResultadoBanco Analizar(DatosBanco banco, decimal capital)
     {
         ArgumentNullException.ThrowIfNull(banco);
 
-        decimal  promedio = AnalisisDescriptivo.CalcularPromedio(banco.TasasAnuales);
+        decimal promedio = AnalisisDescriptivo.CalcularPromedio(banco.TasasAnuales);
         decimal tendencia = AnalisisDiagnostico.CalcularTendencia(banco.TasasAnuales);
         Rendimientos rendimientos = CalculadoraRendimientos.CalcularRendimientos(capital, promedio);
 
@@ -46,6 +46,6 @@ public static class AnalizadorBancos
         ArgumentNullException.ThrowIfNull(bancos);
 
         return [.. bancos.Select(banco => Analizar(banco, capital))];
-        
+
     }
 }

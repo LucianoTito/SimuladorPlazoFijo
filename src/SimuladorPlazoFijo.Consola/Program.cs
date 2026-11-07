@@ -1,18 +1,21 @@
 ﻿using System.Text;
-using SimuladorPlazoFijo.Consola.Captura;
+using SimuladorPlazoFijo.Consola.Visualizacion;
+using SimuladorPlazoFijo.Core.Analisis;
 using SimuladorPlazoFijo.Core.Modelos;
-using Spectre.Console;
 
 Console.OutputEncoding = Encoding.UTF8;
 
-decimal capital = EntradaDatos.PedirCapital();
-IReadOnlyList<DatosBanco> bancos = EntradaDatos.PedirDatosBancos();
+// Provisorio: datos fijos del ejemplo del profe, para diseñar el reporte sin cargarlos a mano.
+// En la Parte C se reemplazan por la captura real (EntradaDatos).
+decimal capital = 850000m;
+DatosBanco[] bancos =
+[
+    new("Banco Nación", [120m, 90m, 26m]),
+    new("Banco Provincia", [110m, 95m, 24m]),
+    new("Banco Hipotecario", [125m, 88m, 27m]),
+];
 
-// Prueba provisoria: mostrar lo capturado
-AnsiConsole.WriteLine();
-AnsiConsole.MarkupLine($"[green]Capital capturado:[/] {capital}");
+IReadOnlyList<ResultadoBanco> resultados = AnalizadorBancos.AnalizarTodos(bancos, capital);
+ResultadoBanco mejorBanco = Recomendador.ElegirMejorBanco(resultados);
 
-foreach (DatosBanco banco in bancos)
-{
-    AnsiConsole.MarkupLine($"[green]{banco.Nombre}:[/] {string.Join(" | ", banco.TasasAnuales)}");
-}
+ReporteConsola.MostrarResultados(capital, resultados, mejorBanco);
