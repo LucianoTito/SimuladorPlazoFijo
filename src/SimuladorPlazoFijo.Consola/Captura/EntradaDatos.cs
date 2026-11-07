@@ -4,7 +4,10 @@ using Spectre.Console;
 
 namespace SimuladorPlazoFijo.Consola.Captura;
 
-
+/// <summary>
+/// Etapa de captura del ciclo de vida del dato: pide al usuario el capital y las tasas
+/// históricas, y vuelve a preguntar hasta que cada valor sea válido.
+/// </summary>
 public static class EntradaDatos
 {
     /// <summary>
@@ -58,6 +61,13 @@ public static class EntradaDatos
         return bancos;
     }
 
+    /// <summary>
+    /// Muestra la pregunta, lee la respuesta y la valida. Si no es válida,
+    /// muestra el motivo y vuelve a preguntar.
+    /// </summary>
+    /// <param name="pregunta">Texto de la pregunta (admite formato de Spectre.Console).</param>
+    /// <param name="validar">Método que valida y convierte la respuesta.</param>
+    /// <returns>El valor validado.</returns>
     private static decimal PedirValor(string pregunta, Validacion validar)
     {
         while (true)

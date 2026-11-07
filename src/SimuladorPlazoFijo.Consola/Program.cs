@@ -8,8 +8,7 @@ Console.OutputEncoding = Encoding.UTF8;
 decimal capital = EntradaDatos.PedirCapital();
 IReadOnlyList<DatosBanco> bancos = EntradaDatos.PedirDatosBancos();
 
-//Prueba provisoria: mostrar lo capturado
-
+// Prueba provisoria: mostrar lo capturado
 AnsiConsole.WriteLine();
 AnsiConsole.MarkupLine($"[green]Capital capturado:[/] {capital}");
 
