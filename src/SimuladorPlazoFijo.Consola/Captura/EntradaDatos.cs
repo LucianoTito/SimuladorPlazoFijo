@@ -62,6 +62,25 @@ public static class EntradaDatos
     }
 
     /// <summary>
+    /// Pregunta si el usuario quiere repetir la simulación con otro capital.
+    /// </summary>
+    /// <returns><c>true</c> si responde que sí.</returns>
+    public static bool PreguntarOtraSimulacion()
+    {
+        AnsiConsole.WriteLine();
+
+        var pregunta = new ConfirmationPrompt("¿Desea simular con otro capital?")
+        {
+            Yes = 's',
+            No = 'n',
+            DefaultValue = false,
+            InvalidChoiceMessage = "[red]Responda 's' o 'n'.[/]"
+        };
+
+        return AnsiConsole.Prompt(pregunta);
+    }
+
+    /// <summary>
     /// Muestra la pregunta, lee la respuesta y la valida. Si no es válida,
     /// muestra el motivo y vuelve a preguntar.
     /// </summary>

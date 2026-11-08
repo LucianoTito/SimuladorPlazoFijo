@@ -16,6 +16,29 @@ public static class ReporteConsola
     /// </summary>
     private static readonly CultureInfo CulturaArgentina = CultureInfo.GetCultureInfo("es-AR");
 
+
+    /// <summary>
+    /// Muestra el título del programa y una breve explicación de su uso.
+    /// </summary>
+    public static void MostrarBienvenida()
+    {
+        AnsiConsole.Write(new FigletText("Plazo Fijo").Color(Color.Green));
+        AnsiConsole.MarkupLine("[bold]Simulador de inversión en plazo fijo[/] · Introducción al Análisis de Datos · UTN");
+        AnsiConsole.MarkupLine("[grey]Grupo: Luciano Tito, Sebastián Ravenna, Gabriel Manattini, Julieta Rodriguez y Norberto Sampietro[/]");
+        AnsiConsole.MarkupLine("[grey]Ingrese la TNA de cada banco en los últimos 3 años y luego el capital a invertir.[/]");
+    }
+
+
+    /// <summary>
+    /// Muestra el mensaje de cierre del programa.
+    /// </summary>
+    public static void MostrarDespedida()
+    {
+        AnsiConsole.WriteLine();
+        AnsiConsole.MarkupLine("[green]¡Gracias por usar el simulador![/]");
+
+    }
+
     /// <summary>
     /// Muestra el tablero completo: capital, tabla comparativa, recomendación y avisos.
     /// </summary>

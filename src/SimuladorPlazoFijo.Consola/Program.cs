@@ -1,21 +1,41 @@
 ﻿using System.Text;
+using SimuladorPlazoFijo.Consola.Captura;
 using SimuladorPlazoFijo.Consola.Visualizacion;
 using SimuladorPlazoFijo.Core.Analisis;
 using SimuladorPlazoFijo.Core.Modelos;
+using Spectre.Console;
 
 Console.OutputEncoding = Encoding.UTF8;
 
-// Provisorio: datos fijos del ejemplo del profe, para diseñar el reporte sin cargarlos a mano.
-// En la Parte C se reemplazan por la captura real (EntradaDatos).
-decimal capital = 850000m;
-DatosBanco[] bancos =
-[
-    new("Banco Nación", [120m, 90m, 26m]),
-    new("Banco Provincia", [110m, 95m, 24m]),
-    new("Banco Hipotecario", [125m, 88m, 27m]),
-];
+try
+{
+    ReporteConsola.MostrarBienvenida();
 
-IReadOnlyList<ResultadoBanco> resultados = AnalizadorBancos.AnalizarTodos(bancos, capital);
-ResultadoBanco mejorBanco = Recomendador.ElegirMejorBanco(resultados);
+    // 1. Captura de datos y 2. Pre-procesamiento: cada dato se valida en el momento en que se ingresa
+    IReadOnlyList<DatosBanco> datosBancos = EntradaDatos.PedirDatosBancos();
 
-ReporteConsola.MostrarResultados(capital, resultados, mejorBanco);
+    do
+    {
+        AnsiConsole.WriteLine();
+        decimal capital = EntradaDatos.PedirCapital();
+
+        // 3. Análisis: descriptivo, diagnóstico y predictivo y prescrpitivo
+        IReadOnlyList<ResultadoBanco> resultados = AnalizadorBancos.AnalizarTodos(datosBancos, capital);
+        ResultadoBanco mejorBanco = Recomendador.ElegirMejorBanco(resultados);
+
+        // 4. Visualización: tablero de resultados
+        ReporteConsola.MostrarResultados(capital, resultados, mejorBanco);
+
+    } while (EntradaDatos.PreguntarOtraSimulacion());
+
+    ReporteConsola.MostrarDespedida();
+    return 0;
+
+}
+catch (Exception ex)
+{
+    AnsiConsole.WriteLine();
+    AnsiConsole.MarkupLine("[red]Ocurrió un error inesperado y el programa debe cerrarse.[/]");
+    AnsiConsole.WriteException(ex, ExceptionFormats.ShortenEverything);
+    return 1;
+}
