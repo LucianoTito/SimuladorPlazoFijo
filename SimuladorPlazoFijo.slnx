@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Elementos de la solución/">
     <File Path=".editorconfig" />
+    <File Path="README.md" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/SimuladorPlazoFijo.Consola/SimuladorPlazoFijo.Consola.csproj" />
