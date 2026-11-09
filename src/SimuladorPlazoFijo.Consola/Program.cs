@@ -29,6 +29,7 @@ try
     } while (EntradaDatos.PreguntarOtraSimulacion());
 
     ReporteConsola.MostrarDespedida();
+    EsperarTecla();
     return 0;
 
 }
@@ -37,5 +38,14 @@ catch (Exception ex)
     AnsiConsole.WriteLine();
     AnsiConsole.MarkupLine("[red]Ocurrió un error inesperado y el programa debe cerrarse.[/]");
     AnsiConsole.WriteException(ex, ExceptionFormats.ShortenEverything);
+    EsperarTecla();
     return 1;
+}
+
+//Evita que la consola se cierre inmediatamente al terminar el programa, para que el usuario pueda leer los mensajes finales.
+static void EsperarTecla()
+{
+    AnsiConsole.WriteLine();
+    AnsiConsole.MarkupLine("[grey]Presione cualquier tecla para salir...[/]");
+    Console.ReadKey(intercept: true);
 }
