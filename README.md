@@ -2,7 +2,7 @@
 
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)
 ![C#](https://img.shields.io/badge/C%23-14-239120?logo=csharp)
-![Tests](https://img.shields.io/badge/tests-78%20xUnit-success)
+![Tests]([![CI](https://github.com/LucianoTito/SimuladorPlazoFijo/actions/workflows/ci.yml/badge.svg)](https://github.com/LucianoTito/SimuladorPlazoFijo/actions/workflows/ci.yml))
 ![Licencia](https://img.shields.io/badge/licencia-MIT-blue)
 
 Aplicación de consola que analiza las tasas históricas (TNA) de tres bancos y **recomienda dónde y cómo invertir un capital** en plazo fijo, comparando la renovación anual, trimestral y mensual con interés compuesto.
