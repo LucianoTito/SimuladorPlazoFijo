@@ -94,10 +94,11 @@ public static class ReporteConsola
     {
         Rendimientos rendimientos = mejorBanco.Rendimientos;
 
+
         var texto = new Markup(
-            $"Le conviene invertir en [bold green]{Markup.Escape(mejorBanco.Nombre)}[/].\n" +
-            $"Renovando mes a mes ganaría [bold green]{FormatearPesos(rendimientos.Mensual)}[/] en un año.\n" +
-            $"[grey]Trimestral: {FormatearPesos(rendimientos.Trimestral)} · Anual: {FormatearPesos(rendimientos.Anual)}[/]");
+        $"La opción más rentable es la [bold green]renovación mensual[/] en [bold green]{Markup.Escape(mejorBanco.Nombre)}[/].\n" +
+        $"Reinvirtiendo mes a mes ganaría [bold green]{FormatearPesos(rendimientos.Mensual)}[/] en un año.\n" +
+        $"[grey]En el mismo banco: trimestral {FormatearPesos(rendimientos.Trimestral)} · anual {FormatearPesos(rendimientos.Anual)}[/]");
 
         return new Panel(texto)
             .Header("★ Recomendación")
