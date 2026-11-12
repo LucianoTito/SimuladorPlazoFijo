@@ -19,7 +19,7 @@ try
         AnsiConsole.WriteLine();
         decimal capital = EntradaDatos.PedirCapital();
 
-        // 3. Análisis: descriptivo, diagnóstico y predictivo y prescrpitivo
+        // 3. Análisis: descriptivo, diagnóstico y predictivo y prescriptivo
         IReadOnlyList<ResultadoBanco> resultados = AnalizadorBancos.AnalizarTodos(datosBancos, capital);
         ResultadoBanco mejorBanco = Recomendador.ElegirMejorBanco(resultados);
 
